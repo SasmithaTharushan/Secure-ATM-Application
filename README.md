@@ -1,25 +1,39 @@
 # SecureATM
 
-A simple ATM system implemented in C that simulates basic banking operations like checking balance, withdrawing, depositing, transferring funds, and viewing transaction history. The program allows users to interact with accounts through a secure PIN-based authentication system. It is designed to manage a small number of accounts and support a limited set of transactions.
+A console ATM simulation in C, built to practise secure handling of PINs and money.
 
 ## Features
 
-- **PIN Authentication**: The user must authenticate with a correct PIN (4-digit).
-- **Account Management**: Three pre-configured accounts are available for demo purposes.
-- **Balance Check**: Users can check their account balance.
-- **Withdraw Funds**: Users can withdraw money, ensuring the account maintains a minimum balance.
-- **Deposit Funds**: Users can deposit funds into their account.
-- **Fund Transfer**: Users can transfer funds between accounts.
-- **Transaction History**: All transactions are recorded and displayed.
-- **Input Validation**: The program ensures secure and valid user input for transactions.
+- Balance, withdrawal, deposit and transfer, with a confirmation before money leaves
+- PINs stored as salted PBKDF2-HMAC-SHA256 hashes
+- Account locks after 3 wrong PINs, and stays locked after a restart
+- Daily limits: 5,000 withdrawal and 10,000 transfer (days are counted in UTC)
+- Statement of the last 20 transactions, with export to a text file
+- PIN change
+- Money held as whole cents to avoid rounding errors
 
-## Requirements
+## Build and run
 
-- C Compiler (GCC or compatible)
-- Operating System: Cross-platform (Linux, Mac, Windows)
+You need a C compiler, `make` and the OpenSSL development package
+(`libssl-dev` on Ubuntu).
 
-## Installation
+```bash
+make
+./atm
+make test
+```
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/SasmithaTharushan/Secure-ATM-Application
+## Demo accounts
+
+| Account | Demo PIN |
+|---|---|
+| 1000001 | 1234 |
+| 1000002 | 2345 |
+| 1000003 | 3456 |
+
+Delete `accounts.dat` to reset them.
+
+## Limits
+
+This is a learning project. The data file is not encrypted or tamper-proof,
+and PIN input is shown on screen.
